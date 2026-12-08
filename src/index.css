@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes notch-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(-18%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes notch-shimmer {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes notch-eye-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes notch-sip-cup {
+  0%, 100% {
+    transform: translate(0px, 2px) rotate(0deg);
+  }
+  35%, 65% {
+    transform: translate(-4px, -3px) rotate(-26deg);
+  }
+}
+
+@keyframes notch-water-drop {
+  0% {
+    transform: translateY(3px) scale(0.7);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-7px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes notch-alarm-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-18deg);
+  }
+  40% {
+    transform: rotate(18deg);
+  }
+  60% {
+    transform: rotate(-14deg);
+  }
+  80% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes notch-alarm-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes notch-wave-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-notch-marquee {
+  animation: notch-marquee 7s ease-in-out infinite;
+}
+
+.animate-notch-shimmer {
+  animation: notch-shimmer 2.6s ease-in-out infinite;
+}
+
+.animate-eye-breathe {
+  animation: notch-eye-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-sip-cup {
+  animation: notch-sip-cup 2s ease-in-out infinite;
+}
+
+.animate-water-drop {
+  animation: notch-water-drop 1.4s ease-out infinite;
+}
+
+.animate-alarm-ring {
+  animation: notch-alarm-ring 0.65s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-alarm-shake {
+  animation: notch-alarm-shake 0.35s ease-in-out infinite;
+}
+
+.animate-wave-pulse {
+  animation: notch-wave-pulse 1.1s ease-out infinite;
+}
+
+/* Custom sleek scrollbar inside the notch */
+.notch-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.notch-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notch-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.notch-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-notch-marquee,
+  .animate-notch-shimmer,
+  .animate-eye-breathe,
+  .animate-sip-cup,
+  .animate-water-drop,
+  .animate-alarm-ring,
+  .animate-alarm-shake,
+  .animate-wave-pulse {
+    animation: none !important;
+  }
+}

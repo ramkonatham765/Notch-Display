@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>NotchBar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="notchShell" class="notch-shell collapsed" data-mode="eye-only">
+      <!-- COMPACT NOTCH BAR -->
+      <div id="compactView" class="compact-view">
+        <div id="compactLeft" class="compact-wing"></div>
+        <div id="compactCenter" class="compact-center">
+          <canvas id="eyeCanvas" width="140" height="32"></canvas>
+          <div id="taskOverlay" class="task-overlay hidden"></div>
+        </div>
+        <div id="compactRight" class="compact-wing"></div>
+      </div>
+
+      <!-- EXPANDED PANEL (~720x420) -->
+      <div id="expandedView" class="expanded-view hidden">
+        <header class="notch-header">
+          <div class="header-left">
+            <canvas id="miniEyeCanvas" width="28" height="20" class="mini-eye-badge"></canvas>
+            <span id="activeToolTitle" class="tool-title">Home</span>
+            <span class="sep">|</span>
+            <span id="headerDate" class="header-date"></span>
+          </div>
+          <div class="header-right">
+            <div class="mode-toggle" role="group" aria-label="Compact display mode">
+              <button id="btnModeEye" type="button" class="mode-btn">Eye Only</button>
+              <button id="btnModeBat" type="button" class="mode-btn">Battery + Time</button>
+            </div>
+            <span id="headerBattery" class="header-battery">100%</span>
+            <button id="btnPin" type="button" class="icon-btn" title="Pin open">📌</button>
+            <button id="btnSettings" type="button" class="icon-btn" title="Settings">⚙</button>
+            <button id="btnCollapse" type="button" class="icon-btn" title="Collapse (Esc)">✕</button>
+          </div>
+        </header>
+
+        <div id="actionBanner" class="action-banner hidden"></div>
+
+        <main id="toolViewport" class="tool-viewport"></main>
+
+        <footer class="dock-wrap">
+          <nav id="toolDock" class="tool-dock" aria-label="NotchBar tools"></nav>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="eyeCanvas.js"></script>
+  <script src="tools/everyday.js"></script>
+  <script src="tools/files.js"></script>
+  <script src="tools/timeFocus.js"></script>
+  <script src="tools/desktop.js"></script>
+  <script src="tools/specialist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

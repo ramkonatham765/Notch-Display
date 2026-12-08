@@ -1,0 +1,48 @@
+appId: com.notchbar.windows
+productName: NotchBar
+copyright: Copyright © 2026 NotchBar
+directories:
+  output: dist
+  buildResources: assets
+publish: null
+asar: true
+asarUnpack:
+  - "native-helper/bin/**"
+  - "node_modules/better-sqlite3/**"
+  - "node_modules/sharp/**"
+  - "node_modules/loudness/**"
+  - "node_modules/active-win/**"
+files:
+  - "main/**/*"
+  - "preload/**/*"
+  - "renderer/**/*"
+  - "services/**/*"
+  - "assets/**/*"
+  - "native-helper/bin/**/*"
+  - "package.json"
+extraResources:
+  - from: "native-helper/bin"
+    to: "native-helper/bin"
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: "${productName}-${version}-${arch}-${target}.${ext}"
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: NotchBar
+  uninstallDisplayName: NotchBar
+portable:
+  artifactName: "${productName}-${version}-portable.${ext}"

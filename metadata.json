@@ -1,0 +1,6 @@
+{
+  "name": "Vayli Notch — PC Notch Workspace",
+  "description": "An interactive PC notch window workspace with expressive eye notch display, live notifications, clock, battery telemetry, and eighteen everyday desktop tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

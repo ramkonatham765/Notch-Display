@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NotchBar Settings</title>
+  <style>
+    body { margin: 0; background: #000; color: #fff; font-family: "Segoe UI Variable", "Segoe UI", sans-serif; padding: 22px; }
+    h1 { margin: 0 0 16px; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { background: #111114; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 14px; }
+    .label { font-size: 11px; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; letter-spacing: 0.05em; }
+    label { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin: 7px 0; gap: 10px; }
+    input, select { background: #09090b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 6px 8px; }
+    button { background: #fff; color: #000; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 600; cursor: pointer; }
+    button.ghost { background: rgba(255,255,255,0.1); color: #fff; }
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>NotchBar Settings</h1>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Notch Appearance &amp; Behaviour</div>
+      <label>Compact display
+        <select id="compactDisplay">
+          <option value="eye-only">Eye Notch Only</option>
+          <option value="battery-time">Battery + Time</option>
+        </select>
+      </label>
+      <label>Global hotkey <input id="hotkey" placeholder="Alt+V" /></label>
+      <label>Display monitor <select id="monitorIndex"></select></label>
+      <label>Animation intensity
+        <select id="animationIntensity">
+          <option value="full">Full (60fps)</option>
+          <option value="subtle">Subtle</option>
+          <option value="reduced">Reduced</option>
+        </select>
+      </label>
+      <label>Accent colour <input id="accentColor" type="color" /></label>
+      <label>Start with Windows <input id="startWithWindows" type="checkbox" /></label>
+      <label>Hide during fullscreen apps/games <input id="hideOnFullscreen" type="checkbox" /></label>
+    </div>
+
+    <div class="card">
+      <div class="label">Windows Notifications &amp; Privacy</div>
+      <div id="notifStatus" style="font-size:12px;color:#38bdf8;margin-bottom:8px">Checking WinRT access...</div>
+      <button id="grantNotifBtn">Grant Notification Access (Windows Settings)</button>
+      <label style="margin-top:12px">Filter mode
+        <select id="notifMode">
+          <option value="deny">Deny listed apps</option>
+          <option value="allow">Allow only listed apps</option>
+        </select>
+      </label>
+      <label>App names (comma separated) <input id="notifList" placeholder="Discord, Outlook" style="flex:1" /></label>
+      <div class="label" style="margin-top:12px">Test Animations</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="ghost" data-test="water">Water</button>
+        <button class="ghost" data-test="alarm">Alarm</button>
+        <button class="ghost" data-test="calendar">Calendar</button>
+        <button class="ghost" data-test="notification">Notification</button>
+        <button class="ghost" data-test="charging">Charging</button>
+        <button class="ghost" data-test="lowBattery">Low Battery</button>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column:span 2">
+      <div class="label">18 Tools (On / Off in Bottom Dock)</div>
+      <div id="toolsGrid" class="tools-grid"></div>
+    </div>
+
+    <div class="card" style="grid-column:span 2">
+      <div class="label">Encrypted API Keys (Electron safeStorage)</div>
+      <div class="grid">
+        <label>Plausible Key <input id="keyPlausible" type="password" placeholder="Save new key..." /><button data-save-key="plausible">Save</button></label>
+        <label>DataFast Key <input id="keyDatafast" type="password" placeholder="Save new key..." /><button data-save-key="datafast">Save</button></label>
+        <label>Stripe Secret <input id="keyStripe" type="password" placeholder="sk_live_..." /><button data-save-key="stripe">Save</button></label>
+        <label>Gumroad Token <input id="keyGumroad" type="password" placeholder="Save new key..." /><button data-save-key="gumroad">Save</button></label>
+      </div>
+    </div>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
